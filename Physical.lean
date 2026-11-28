@@ -1,18 +1,25 @@
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.DeriveFintype
-import Mathlib.Dynamics.PeriodicPts.Lemmas
+module
+
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.DeriveFintype
+public import Mathlib.Dynamics.PeriodicPts.Lemmas
+
+@[expose] public section
 
 namespace Rule115
 
 /-- Physical bits in the order (previous row, current row). -/
 abbrev Cell := Bool × Bool
+/-- Both rows on the whole integer lattice. -/
 abbrev Config := ℤ → Cell
 
 /-- Wolfram's table, indexed by 4*left + 2*center + right. -/
 def wolfram (l c r : Bool) : Bool :=
   Nat.testBit 115 (4 * l.toNat + 2 * c.toNat + r.toNat)
 
+/-- Shift the current bit into memory and XOR Rule 115 with the old memory bit. -/
 def step (x : Config) (j : ℤ) : Cell :=
   ((x j).2, Bool.xor (x j).1 (wolfram (x (j-1)).2 (x j).2 (x (j+1)).2))
 

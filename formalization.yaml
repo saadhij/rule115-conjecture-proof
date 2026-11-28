@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A Lean 4 proof of the Rule 115 period conjecture"
+  description: >-
+    For reversible elementary second-order cellular automaton 115 on the full
+    integer lattice, with a single memory bit at the origin and centered current
+    word 1(01)^(2i), the least positive return time is
+    (2*4^(2i+2) - 7*4^(i+1) + 5)/3 for every natural i, including zero.
+    The project also characterizes every return time as a multiple of this
+    period. The proof uses a rotating encoding and two finite colored trees.
+  authors:
+    - "Saad Hijazi"
+  responsible_maintainers:
+    - "Saad Hijazi"
+  license: "MIT"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["cs.DM", "math.DS"]
+  msc2020: ["37B15", "05C05"]
+
+sources:
+  - title: "The Curious Case of Reversible Elementary Second Order Cellular Automaton 115"
+    authors: ["Enrico Formenti", "Supreeti Kamilya"]
+    id: "arXiv:2606.13159v1"
+    type: "paper"
+    location: "https://arxiv.org/html/2606.13159v1#S6.SS3"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    note: >-
+      Section 6.3, Conjecture 3 supplies the statement. The conjecture is also
+      indexed as ConjectureBench cb-0105. The Rule 115 update and the single
+      memory bit follow Sections 2 and 6 of the paper.
+  - title: "A Lean 4 proof of the Rule 115 period conjecture, v1.0.0"
+    authors: ["Saad Hijazi"]
+    id: "https://github.com/saadhij/rule115-conjecture-proof/commit/df1684e330fa625e9b91f75011ff9c7aed4529f1"
+    type: "formalization"
+    location: "https://github.com/saadhij/rule115-conjecture-proof/releases/tag/v1.0.0"
+    relationship: "other"
+    license: "MIT"
+    note: >-
+      Original public release of this development, published on 2026-11-28 at
+      21:13:02 UTC. The Palomar snapshot adapts its build and adds the statement
+      comparison files. This proof was completed independently of Left to Solve.
+
+status:
+  scope: >-
+    Proves the exact even-indexed period in Conjecture 3 with both rows and all
+    integer sites included. Also characterizes all return times, including time
+    zero. The odd-indexed formula in Conjecture 2 and other initial families
+    lie outside the scope of these declarations.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "OpenAI Codex"
+      tool_setup: "Codex, Lean 4, Mathlib, and local exploratory programs"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local Windows/WSL"
+      prompting_notes: >-
+        The human research lead directed the search, proof and formalization
+        work. Exact historical model identifiers were not recorded for all phases.
+  spend_usd: "subscription-based"
+  notes: >-
+    OpenAI Codex discovered the proof and implemented the Lean formalization
+    under Saad Hijazi's research direction. Codex also wrote and ran the
+    exploratory programs. The general Lean proof is independent of those runs.
+    The project used the existing subscription and no paid APIs.
+
+fidelity:
+  divergences: >-
+    No known divergence from Conjecture 3. The least return is stated explicitly
+    as a positive time and includes i = 0. The all-return-times theorem is
+    additional. The Challenge specifies the physical update directly from the
+    binary table of 115 and fixes both initial rows.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The research lead reported that a mathematical review found no substantive
+    errors. The original release records a local Lean kernel replay of all nine
+    proof modules. A Palomar submission and editorial review are pending.
+
+alignment:
+  namespace: "Rule115.Palomar"
+  statements:
+    - source: "Formenti–Kamilya, Section 6.3, Conjecture 3"
+      lean: "Rule115.Palomar.even_period"
+      module: "Solution"
+      status: "proved"
+      note: "An explicit least-positive-return statement on the full integer lattice."
+    - source: "Consequent characterization of all return times"
+      lean: "Rule115.Palomar.return_times"
+      module: "Solution"
+      status: "proved"
+      note: "The original configuration returns precisely at multiples of the period."
+
+acknowledgements: "Saad Hijazi led the research. OpenAI Codex discovered the proof and implemented the formalization. The proof uses Lean 4 and Mathlib."

@@ -1,4 +1,8 @@
-import Scan
+module
+
+public import Scan
+
+@[expose] public section
 
 namespace Rule115
 open Color

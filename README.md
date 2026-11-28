@@ -25,9 +25,9 @@ bash fetch-cache.sh
 bash verify.sh
 ```
 
-The project pins Lean `v4.33.1` and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. The Lake manifest locks every transitive dependency. On a fresh checkout, you can skip `fetch-cache.sh` to build the dependencies from source. [Toolchain](lean-toolchain) · [Dependency lockfile](lake-manifest.json)
+This snapshot pins Lean `v4.35.0-rc2` and Mathlib commit `065356127b1dc0016f66b7283ce0ce2c4055aa55`. The Lake manifest locks every transitive dependency. On a fresh checkout, you can skip `fetch-cache.sh` to build the dependencies from source. [Toolchain](lean-toolchain) · [Dependency lockfile](lake-manifest.json)
 
-**Verification status.** All nine modules compiled from a fresh project extraction and passed local kernel replay on WSL ARM64 using the pinned dependencies and cached Mathlib artifacts. Both final statements depend on `propext`, `Classical.choice`, and `Quot.sound`. Separately, the research lead reported that a mathematical review found no substantive errors. Independent replication of the Lean build is invited. [Local transcript](verification.log) · [Review and discovery record](DISCOVERY.md)
+**Verification status.** All nine modules compiled from a fresh project extraction and passed local kernel replay on WSL ARM64 using the pinned dependencies and cached Mathlib artifacts. Both final statements depend on `propext`, `Classical.choice`, and `Quot.sound`. Separately, the research lead reported that a mathematical review found no substantive errors. Independent replication of the Lean build is invited. [Original release transcript](verification.log) · [Review and discovery record](DISCOVERY.md)
 
 ## Credits
 
@@ -38,3 +38,17 @@ The project pins Lean `v4.33.1` and Mathlib commit `0df444a360eaa60ab8c11dca51a8
 The MIT license covers the original project code and its associated documentation. Lean, Mathlib, and their dependencies are fetched separately under their upstream licenses. The original conjecture quotation in `CONJECTURE.md` is attributed to Formenti and Kamilya and remains under the paper’s CC BY 4.0 license. [MIT license](LICENSE) · [Mathlib license](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/LICENSE) · [Paper](https://arxiv.org/html/2606.13159v1#S6.SS3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 Use `CITATION.cff` to cite version 1.0.0 of the proof and formalization. [Citation metadata](CITATION.cff)
+
+## Palomar verification
+
+The proof was first published in v1.0.0 on November 28, 2026 at 21:13:02 UTC, commit `df1684e330fa625e9b91f75011ff9c7aed4529f1`. This snapshot adapts the released development to Palomar's module and toolchain requirements. The proof was completed independently of Left to Solve. [Original release](https://github.com/saadhij/rule115-conjecture-proof/releases/tag/v1.0.0)
+
+The Challenge states the physical update directly from the Rule 115 bit table and specifies the two initial rows on the full integer lattice. Comparator checks the least positive return statement and the characterization of all returns, including time zero, against the Solution. [Challenge](Challenge.lean) · [Solution](Solution.lean) · [Comparator configuration](comparator.json) · [Provenance and AI disclosure](formalization.yaml)
+
+From Linux or WSL with Bubblewrap and Python 3 installed, run the following after fetching the pinned toolchain and dependency cache.
+
+```bash
+bash verify-palomar.sh
+```
+
+The script builds the project and runs the toolchain's Comparator with Lean's kernel, NanoDa, and con-ron. Lean and NanoDa are mandatory in Palomar's verifier. The Challenge's two deliberate proof holes are expected during the build. The original verification transcript records the v1.0.0 build and toolchain. [Palomar verification transcript](palomar-verification.log) · [Palomar submission requirements](https://palomar-registry.org/how-to-submit)

@@ -1,4 +1,8 @@
-import ColorMoves
+module
+
+public import ColorMoves
+
+@[expose] public section
 
 namespace Rule115
 open Color

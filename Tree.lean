@@ -1,6 +1,10 @@
-import Mathlib.GroupTheory.Perm.Cycle.Basic
-import Mathlib.Data.Finset.Max
-import Mathlib.Tactic
+module
+
+public import Mathlib.GroupTheory.Perm.Cycle.Basic
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace Rule115.Tree
 open Equiv

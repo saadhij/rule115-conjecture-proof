@@ -1,5 +1,9 @@
-import Initial
-import Arithmetic
+module
+
+public import Initial
+public import Arithmetic
+
+@[expose] public section
 
 namespace Rule115
 open Color Equiv Function

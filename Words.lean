@@ -1,5 +1,9 @@
-import Physical
-import Tree
+module
+
+public import Physical
+public import Tree
+
+@[expose] public section
 
 namespace Rule115
 open Color
@@ -98,7 +102,7 @@ private theorem mem_words (w : ℕ) (r : Color) (s : List Color) :
           · exact Or.inr (Or.inl ⟨_, (ha _ _).mpr hs, rfl⟩)
           · exact Or.inr (Or.inr ⟨_, (ha _ _).mpr hs, rfl⟩)
 
-instance wordFintype (w : ℕ) (r : Color) : Fintype (Word w r) :=
+@[no_expose] instance wordFintype (w : ℕ) (r : Color) : Fintype (Word w r) :=
   Fintype.subtype (words w r) (mem_words w r)
 
 instance (w : ℕ) (r : Color) : DecidableEq (Word w r) := Subtype.instDecidableEq

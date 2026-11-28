@@ -1,4 +1,8 @@
-import Words
+module
+
+public import Words
+
+@[expose] public section
 
 namespace Rule115
 open Equiv Color

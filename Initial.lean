@@ -1,4 +1,8 @@
-import Tape
+module
+
+public import Tape
+
+@[expose] public section
 
 namespace Rule115
 open Color
@@ -60,7 +64,7 @@ theorem initial_place (i : ℕ) : initial i = place i O (leftWord i) (rightWord 
     have hlo : ¬ (-(2*(i:ℤ)) ≤ j) := by dsimp [z] at hz; omega
     simp [hj, hlo, decode, zeroSym, bits]
   have ez : (z.toNat : ℤ) = z := by omega
-  rw [tape, if_neg hz]
+  rw [tape, ite_eq_right hz]
   by_cases hl : z.toNat < 2*i
   · rw [List.getElem?_append_left (by simpa using hl), alt_at _ _ hl]
     have hj : j ≠ 0 := by dsimp [z] at *; omega
