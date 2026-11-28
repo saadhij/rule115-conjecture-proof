@@ -1,0 +1,21 @@
+# Lake and Lean build output
+/.lake/
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+
+# Local editor and OS files
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db
+
+# Local experiment output
+__pycache__/
+*.pyc
+/experiments/rule115
+/experiments/rule115_extended
+/experiments/rule_halves
+/experiments/halves
+*.exe

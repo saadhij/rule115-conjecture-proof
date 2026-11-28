@@ -1,0 +1,11 @@
+# Discovery and AI attribution
+
+The research began with a programmatic screen of 200 distinct candidate records and a comparison of tractable exact computations. For Rule 115, the project used the ConjectureBench statement and the authors’ paper to identify the initial rows, evolution rule, and conjectured least period. The older benchmark verifier supplied a reference for the truth table, finite simulation window, and return criterion. The experiment programs in this package were written during the discovery session. [Pinned benchmark](https://github.com/bespokelabsai/conjecture-bench/tree/8d494791ace5894b860585d67ba8e69dbfed6376) · [Older verifier source](https://github.com/bespokelabsai/conjecture-bench-old/blob/23b74005fd7ffd7f6b64c76077b799ff91925ff7/verifiers/exact.py)
+
+The exploratory work compared a scalar truth-table implementation with a bit-parallel implementation, measured first returns, and examined the orbit languages of the portions on either side of a fixed separator. After accounting for the uniform background’s three phases, the orbit states suggested words consisting of leading 3s and a proper three-color suffix. Erasing the first suffix letter gives parent edges. Each normalized phase acts by the transpositions of one edge color, which yields a single cycle per side after a full round. The proof follows from the infinite-lattice separator invariant, the two word counts, and their coprimality. The experiment results guided the argument. The Lean development proves each step for general parameters. [Proof](PROOF.md) · [Experiments](experiments/README.md)
+
+## Contributions and review
+
+Saad Hijazi led the research, set its direction, coordinated the mathematical review, and commissioned the Lean formalization and verification package. OpenAI Codex screened candidates, wrote and ran the exploratory programs, developed the tree argument, drafted the mathematical exposition, and implemented and checked the Lean formalization.
+
+No earlier proof was identified in our literature search. The research lead reported that a mathematical review found no substantive errors. The local Lean transcript separately documents compilation, kernel replay, and the axioms used by both final statements. [Verification transcript](verification.log)

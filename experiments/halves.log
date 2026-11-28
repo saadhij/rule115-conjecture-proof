@@ -1,0 +1,14 @@
+0 left 1 right 1 expected 1 1 elapsed 2.13e-05
+1 left 5 right 9 expected 5 9 elapsed 1.2e-06
+2 left 21 right 41 expected 21 41 elapsed 1.3e-06
+3 left 85 right 169 expected 85 169 elapsed 2.8e-06
+4 left 341 right 681 expected 341 681 elapsed 8.3e-06
+5 left 1365 right 2729 expected 1365 2729 elapsed 4.55e-05
+6 left 5461 right 10921 expected 5461 10921 elapsed 0.0001207
+7 left 21845 right 43689 expected 21845 43689 elapsed 0.0004969
+8 left 87381 right 174761 expected 87381 174761 elapsed 0.0019456
+9 left 349525 right 699049 expected 349525 699049 elapsed 0.0078781
+10 left 1398101 right 2796201 expected 1398101 2796201 elapsed 0.0310835
+11 left 5592405 right 11184809 expected 5592405 11184809 elapsed 0.128073
+12 left 22369621 right 44739241 expected 22369621 44739241 elapsed 0.506262
+13 left 89478485 right 178956969 expected 89478485 178956969 elapsed 2.04882

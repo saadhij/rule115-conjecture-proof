@@ -1,0 +1,34 @@
+# A Lean 4 proof of the Rule 115 period conjecture
+
+This repository proves Conjecture 3 of Formenti and Kamilya for reversible second-order cellular automaton Rule 115. For every integer $i \ge 0$, start with a single memory bit at the origin and the centered current word $1(01)^{2i}$, with zeros elsewhere. The conjecture says that the least positive time at which both rows return on the full integer lattice is
+
+$$
+P(2i)=\frac{2\cdot4^{2i+2}-7\cdot4^{i+1}+5}{3}.
+$$
+
+**Lean theorem.** `Rule115.conjecture3_least` proves this exact least-return statement. `Rule115.conjecture3` expresses it with Mathlib’s `Function.minimalPeriod`. The formalization also proves that every return time is a multiple of the displayed period. [Lean source](Conjecture.lean) · [Original conjecture statement](CONJECTURE.md)
+
+**Original paper.** Enrico Formenti and Supreeti Kamilya, *The Curious Case of Reversible Elementary Second Order Cellular Automaton 115*, arXiv:2606.13159v1 (2026), §6.3, Conjecture 3. ConjectureBench indexes it as `cb-0105`. No earlier proof was identified in our literature search. [Paper](https://arxiv.org/html/2606.13159v1#S6.SS3) · [Benchmark entry](https://github.com/bespokelabsai/conjecture-bench/blob/8d494791ace5894b860585d67ba8e69dbfed6376/problems/conjectures/cb-0105.json)
+
+## Proof in brief
+
+A three-phase encoding makes the exterior constant and exposes a fixed separator. On each side, legal words form a tree whose edges are colored by the letter removed to obtain the parent. Each phase acts by the disjoint transpositions of one color. A three-step round uses every edge once, so it acts as a single cycle on each word space. Counting the two spaces gives coprime round periods. The exterior forces every physical return to occur at a multiple of three, and the two sides must both return. [Mathematical proof](PROOF.md) · [Discovery methodology](DISCOVERY.md) · [Experiments](experiments/README.md)
+
+## Reproduce the verification
+
+From the repository root on Linux or WSL, with Bash, Git, curl, and Elan installed, run the following commands. [Elan installation](https://github.com/leanprover/elan#installation)
+
+```bash
+sha256sum -c SHA256SUMS
+elan toolchain install "$(cat lean-toolchain)"
+bash fetch-cache.sh
+bash verify.sh
+```
+
+The project pins Lean `v4.33.1` and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. The Lake manifest locks every transitive dependency. On a fresh checkout, you can skip `fetch-cache.sh` to build the dependencies from source. [Toolchain](lean-toolchain) · [Dependency lockfile](lake-manifest.json)
+
+**Verification status.** All nine modules compiled from a fresh project extraction and passed local kernel replay on WSL ARM64 using the pinned dependencies and cached Mathlib artifacts. Both final statements depend on `propext`, `Classical.choice`, and `Quot.sound`. Separately, the research lead reported that a mathematical review found no substantive errors. Independent replication of the Lean build is invited. [Local transcript](verification.log) · [Review and discovery record](DISCOVERY.md)
+
+## Credits
+
+**Saad Hijazi** led the research, set its direction, and coordinated the mathematical review. **OpenAI Codex** screened candidates, ran the discovery experiments, developed the tree argument, drafted the proof exposition, and implemented and checked the Lean formalization. [Contribution details](DISCOVERY.md)

@@ -1,0 +1,33 @@
+Verification of a fresh extraction on WSL ARM64.
+The project started without a .lake directory or compiled project files.
+Dependency Git checkouts came from local mirrors at the locked revisions.
+Mathlib cache artifacts were unpacked from an existing cache. The Lean toolchain was already installed.
+
+Fresh Lake build
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+✔ [3006/3015] Built Physical (10s)
+✔ [3007/3015] Built Tree (11s)
+✔ [3008/3015] Built Words (4.4s)
+✔ [3009/3015] Built ColorMoves (3.4s)
+✔ [3010/3015] Built Arithmetic (4.7s)
+✔ [3011/3015] Built Scan (5.2s)
+✔ [3012/3015] Built Tape (2.9s)
+✔ [3013/3015] Built Initial (3.6s)
+ℹ [3014/3015] Built Conjecture (3.2s)
+info: Conjecture.lean:117:0: 'Rule115.conjecture3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Conjecture.lean:118:0: 'Rule115.conjecture3_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3015 jobs).
+
+Sequential kernel replay and axiom check
+replaying Physical
+replaying Tree
+replaying Words
+replaying ColorMoves
+replaying Scan
+replaying Tape
+replaying Initial
+replaying Arithmetic
+replaying Conjecture
+'Rule115.conjecture3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule115.conjecture3_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+All nine modules compiled and passed kernel replay.
