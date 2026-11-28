@@ -32,3 +32,9 @@ The project pins Lean `v4.33.1` and Mathlib commit `0df444a360eaa60ab8c11dca51a8
 ## Credits
 
 **Saad Hijazi** led the research, set its direction, and coordinated the mathematical review. **OpenAI Codex** screened candidates, ran the discovery experiments, developed the tree argument, drafted the proof exposition, and implemented and checked the Lean formalization. [Contribution details](DISCOVERY.md)
+
+## License and citation
+
+The MIT license covers the original project code and its associated documentation. Lean, Mathlib, and their dependencies are fetched separately under their upstream licenses. The original conjecture quotation in `CONJECTURE.md` is attributed to Formenti and Kamilya and remains under the paper’s CC BY 4.0 license. [MIT license](LICENSE) · [Mathlib license](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/LICENSE) · [Paper](https://arxiv.org/html/2606.13159v1#S6.SS3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Use `CITATION.cff` to cite version 1.0.0 of the proof and formalization. [Citation metadata](CITATION.cff)

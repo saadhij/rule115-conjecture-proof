@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this proof or formalization, please cite this release."
+title: "A Lean 4 proof of the Rule 115 period conjecture"
+type: software
+authors:
+  - given-names: Saad
+    family-names: Hijazi
+version: "1.0.0"
+repository-code: "https://github.com/saadhij/rule115-conjecture-proof"
+abstract: "Saad Hijazi led the research. OpenAI Codex contributed to mathematical discovery and Lean formalization. See DISCOVERY.md for contribution and review details."
